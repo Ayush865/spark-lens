@@ -1,0 +1,685 @@
+/* ===========================================
+   App Shell
+   =========================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ===========================================
+   Top Bar — Professional Header
+   =========================================== */
+
+.topbar {
+  height: 64px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Menu Button (sidebar toggle or hamburger) */
+.topbar-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.topbar-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.topbar-menu-btn:active {
+  transform: scale(0.98);
+}
+
+.topbar-menu-btn.mobile-only {
+  display: none;
+}
+
+/* Brand */
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.topbar-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.topbar-brand h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+/* Theme Toggle — with visible label */
+.topbar-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.topbar-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.topbar-theme-toggle:active {
+  transform: translateY(0);
+}
+
+.theme-label {
+  white-space: nowrap;
+}
+
+/* User Avatar */
+.user-menu-wrapper {
+  position: relative;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.user-avatar:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+}
+
+.user-avatar:active {
+  transform: scale(0.98);
+}
+
+/* User Dropdown */
+.user-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-dropdown) - 1);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  z-index: var(--z-dropdown);
+  overflow: hidden;
+  animation: dropdownSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.user-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background-secondary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.user-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.user-dropdown-item:hover {
+  background: var(--background-secondary);
+  color: var(--text-primary);
+}
+
+.user-dropdown-item.logout {
+  color: var(--critical);
+  font-weight: 600;
+}
+
+.user-dropdown-item.logout:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ===========================================
+   Sidebar — Modern Navigation
+   =========================================== */
+
+.sidebar {
+  position: relative; /* For absolute toggle button positioning */
+  width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.02);
+}
+
+.sidebar.collapsed {
+  width: 72px;
+}
+
+/* ===========================================
+   Sidebar Toggle Button
+   =========================================== */
+
+.sidebar-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0.5rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  flex-shrink: 0;
+}
+
+/* Expanded: button on the right */
+.sidebar:not(.collapsed) .sidebar-toggle-btn {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+/* Collapsed: button slightly right of center */
+.sidebar.collapsed .sidebar-toggle-btn {
+  margin-left: auto;
+  margin-right: 0.75rem;
+}
+
+/* Hover state */
+.sidebar-toggle-btn:hover {
+  background: var(--background-secondary);
+  color: var(--text-primary);
+}
+
+.sidebar-toggle-btn:active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Focus styles */
+.sidebar-toggle-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Icon group for collapsed state (panel + arrow) */
+.toggle-icon-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  position: relative;
+}
+
+.toggle-arrow {
+  opacity: 0.7;
+  margin-left: -4px;
+}
+
+/* Navigation */
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Sections handle their own spacing */
+}
+
+/* ===========================================
+   Navigation Sections
+   =========================================== */
+
+/* Section container */
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Collapsed: remove section spacing, use item spacing instead */
+.sidebar.collapsed .sidebar-section {
+  margin-bottom: 0;
+}
+
+.sidebar.collapsed .sidebar-section:first-child {
+  margin-top: 0.5rem;
+}
+
+/* Section header wrapper */
+.sidebar-section-header {
+  padding: 0 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Section label */
+.sidebar-section-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 0.25rem;
+}
+
+/* Section items container */
+.sidebar-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Collapsed sidebar: hide section labels */
+.sidebar.collapsed .sidebar-section-label {
+  display: none;
+}
+
+/* Collapsed: even spacing between all icons */
+.sidebar.collapsed .sidebar-section-items {
+  gap: 0.5rem;
+}
+
+/* Sidebar Link — Polished Design */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0.875rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  min-height: 44px;
+}
+
+.sidebar-link:hover {
+  background: var(--background-secondary);
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg,
+    rgba(102, 126, 234, 0.15) 0%,
+    rgba(118, 75, 162, 0.1) 100%);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.sidebar-link.active:hover {
+  transform: none;
+}
+
+/* Icon wrapper */
+.sidebar-link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Label */
+.sidebar-link-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Collapsed state */
+.sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 0.75rem;
+  gap: 0;
+}
+
+.sidebar.collapsed .sidebar-link-text {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-link:hover {
+  transform: none;
+}
+
+/* Scrollbar */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ===========================================
+   Main Content
+   =========================================== */
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: var(--background);
+}
+
+.content > * {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===========================================
+   Mobile Responsive (≤ 768px)
+   =========================================== */
+
+@media (max-width: 768px) {
+  .topbar {
+    height: 56px;
+    padding: 0 1rem;
+  }
+
+  /* Hide desktop toggle, show mobile hamburger */
+  .topbar-menu-btn.desktop-only {
+    display: none;
+  }
+
+  .topbar-menu-btn.mobile-only {
+    display: flex;
+  }
+
+  .topbar-brand h1 {
+    font-size: 1.0625rem;
+  }
+
+  .topbar-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Hide theme label on mobile */
+  .theme-label {
+    display: none;
+  }
+
+  .topbar-theme-toggle {
+    padding: 0.5rem;
+    width: 40px;
+  }
+
+  /* Sidebar → drawer */
+  .sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 280px;
+    height: calc(100vh - 56px);
+    z-index: var(--z-modal);
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Override collapsed on mobile */
+  .sidebar.collapsed {
+    width: 280px;
+  }
+
+  .sidebar.collapsed .sidebar-link {
+    justify-content: flex-start;
+    padding: 0.75rem 0.875rem;
+    gap: 0.875rem;
+  }
+
+  .sidebar.collapsed .sidebar-link-text {
+    display: block;
+  }
+
+  /* Overlay */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    top: 56px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: calc(var(--z-modal) - 1);
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .content {
+    padding: 1.5rem 1rem;
+  }
+
+  /* Section overrides for mobile */
+  .sidebar.collapsed .sidebar-section-label {
+    display: block;
+  }
+
+  /* Hide sidebar toggle button on mobile - use topbar hamburger */
+  .sidebar-toggle-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 52px;
+    padding: 0 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .topbar-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .topbar-brand h1 {
+    font-size: 1rem;
+  }
+
+  .sidebar {
+    top: 52px;
+    height: calc(100vh - 52px);
+    width: min(320px, 90vw);
+  }
+
+  .sidebar-overlay {
+    top: 52px;
+  }
+
+  .content {
+    padding: 1rem 0.75rem;
+  }
+}
+
+/* ===========================================
+   Focus & Accessibility
+   =========================================== */
+
+.sidebar-link:focus-visible,
+.topbar-menu-btn:focus-visible,
+.topbar-theme-toggle:focus-visible,
+.user-avatar:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===========================================
+   Dark Mode Enhancements
+   =========================================== */
+
+[data-theme='dark'] .topbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .sidebar {
+  background: var(--background);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .sidebar-link.active {
+  background: linear-gradient(135deg,
+    rgba(102, 126, 234, 0.2) 0%,
+    rgba(118, 75, 162, 0.12) 100%);
+}
+
+[data-theme='dark'] .user-dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
